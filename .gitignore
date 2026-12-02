@@ -31,3 +31,13 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Variáveis de ambiente (senhas) ###
+.env
+.env.*
+!.env.example
+
+### Logs e arquivos do sistema ###
+*.log
+.DS_Store
+Thumbs.db
