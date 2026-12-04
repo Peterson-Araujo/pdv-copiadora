@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ProdutoService {
@@ -20,6 +22,14 @@ public class ProdutoService {
             produto.setQuantidadeEstoque(0);
         }
         return produtoRepository.save(produto);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProdutoEntity> listar(String nome, String categoria, boolean somenteAtivos) {
+        // Normaliza os filtros: ausente vira "qualquer valor" (sem usar null na query)
+        String padraoNome = "%" + (nome == null ? "" : nome.trim().toLowerCase()) + "%";
+        String categoriaNormalizada = categoria == null ? "" : categoria.trim().toLowerCase();
+        return produtoRepository.buscar(padraoNome, categoriaNormalizada, somenteAtivos);
     }
 
     @Transactional
