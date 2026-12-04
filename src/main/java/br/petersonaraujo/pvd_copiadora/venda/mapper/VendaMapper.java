@@ -1,5 +1,7 @@
-package br.petersonaraujo.pvd_copiadora.venda;
+package br.petersonaraujo.pvd_copiadora.venda.mapper;
 
+import br.petersonaraujo.pvd_copiadora.venda.ItemVendaEntity;
+import br.petersonaraujo.pvd_copiadora.venda.VendaEntity;
 import br.petersonaraujo.pvd_copiadora.venda.dto.ItemVendaRequest;
 import br.petersonaraujo.pvd_copiadora.venda.dto.ItemVendaResponse;
 import br.petersonaraujo.pvd_copiadora.venda.dto.VendaRequest;
