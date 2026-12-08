@@ -1,5 +1,6 @@
 package br.petersonaraujo.pvd_copiadora.produto;
 
+import br.petersonaraujo.pvd_copiadora.produto.enums.CategoriaProduto;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -22,8 +23,9 @@ public class ProdutoEntity {
     @Column(nullable = false, length = 120)
     private String nome;
 
-    @Column(length = 60)
-    private String categoria;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 60)
+    private CategoriaProduto categoria;
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal preco;

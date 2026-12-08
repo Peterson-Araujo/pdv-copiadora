@@ -11,7 +11,7 @@ public interface ProdutoRepository extends JpaRepository<ProdutoEntity, Long> {
     @Query("""
         select p from ProdutoEntity p
         where lower(p.nome) like :nome
-          and (:categoria = '' or lower(p.categoria) = :categoria)
+          and (:categoria = '' or cast(p.categoria as string) = :categoria)
           and (:somenteAtivos = false or p.ativo = true)
         order by p.nome
         """)
