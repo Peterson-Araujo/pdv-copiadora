@@ -1,6 +1,7 @@
 package br.petersonaraujo.pvd_copiadora.config.exceptions;
 
 import br.petersonaraujo.pvd_copiadora.config.exceptions.estoque.EstoqueInsuficienteException;
+import br.petersonaraujo.pvd_copiadora.config.exceptions.estoque.QuantidadeEstoqueInvalidaException;
 import br.petersonaraujo.pvd_copiadora.config.exceptions.produto.ProdutoInativoException;
 import br.petersonaraujo.pvd_copiadora.config.exceptions.produto.ProdutoNaoEncontradoException;
 import br.petersonaraujo.pvd_copiadora.config.exceptions.venda.VendaJaCanceladaException;
@@ -58,6 +59,19 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 "Ocorreu um erro inesperado. Tente novamente mais tarde.");
     }
 
+    @ExceptionHandler(QuantidadeEstoqueInvalidaException.class)
+    public ProblemDetail handleQuantidadeEstoqueInvalida(QuantidadeEstoqueInvalidaException ex) {
+        return problemaDeValidacao(Map.of("quantidadeEstoque", ex.getMessage()));
+    }
+
+    // Formato único para qualquer erro de validação de campo
+    private ProblemDetail problemaDeValidacao(Map<String, String> erros) {
+        ProblemDetail problema = problema(HttpStatus.BAD_REQUEST, "Dados inválidos",
+                "Um ou mais campos são inválidos");
+        problema.setProperty("erros", erros);
+        return problema;
+    }
+
     // Falhas de @Valid nos DTOs: devolve a lista de campos inválidos
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
@@ -69,11 +83,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 erros.merge(erro.getField(), String.valueOf(erro.getDefaultMessage()),
                         (anterior, nova) -> anterior + "; " + nova));
 
-        ProblemDetail problema = problema(HttpStatus.BAD_REQUEST, "Dados inválidos",
-                "Um ou mais campos são inválidos");
-        problema.setProperty("erros", erros);
-
-        return handleExceptionInternal(ex, problema, headers, status, request);
+        return handleExceptionInternal(ex, problemaDeValidacao(erros), headers, status, request);
     }
 
     private ProblemDetail problema(HttpStatus status, String titulo, String detalhe) {

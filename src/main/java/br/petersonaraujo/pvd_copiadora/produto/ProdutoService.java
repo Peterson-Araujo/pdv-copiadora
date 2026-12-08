@@ -1,6 +1,7 @@
 package br.petersonaraujo.pvd_copiadora.produto;
 
 import br.petersonaraujo.pvd_copiadora.config.exceptions.estoque.EstoqueInsuficienteException;
+import br.petersonaraujo.pvd_copiadora.config.exceptions.estoque.QuantidadeEstoqueInvalidaException;
 import br.petersonaraujo.pvd_copiadora.config.exceptions.produto.ProdutoInativoException;
 import br.petersonaraujo.pvd_copiadora.config.exceptions.produto.ProdutoNaoEncontradoException;
 import lombok.RequiredArgsConstructor;
@@ -17,8 +18,13 @@ public class ProdutoService {
 
     @Transactional
     public ProdutoEntity cadastrar(ProdutoEntity produto) {
-        // Regra: serviço (xerox, impressão) não tem estoque, ignora qualquer quantidade enviada
-        if (!produto.isControlaEstoque()) {
+        if (produto.isControlaEstoque()) {
+            // Regra: produto físico precisa entrar com estoque inicial
+            if (produto.getQuantidadeEstoque() <= 0) {
+                throw new QuantidadeEstoqueInvalidaException();
+            }
+        } else {
+            // Regra: serviço não tem estoque, ignora qualquer quantidade enviada
             produto.setQuantidadeEstoque(0);
         }
         return produtoRepository.save(produto);

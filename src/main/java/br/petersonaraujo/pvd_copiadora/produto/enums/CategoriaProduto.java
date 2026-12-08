@@ -1,5 +1,6 @@
 package br.petersonaraujo.pvd_copiadora.produto.enums;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -16,5 +17,14 @@ public enum CategoriaProduto {
     OUTROS("Outros");
 
     private final String descricao;
+
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    public static CategoriaProduto fromJson(String valor) {
+        // Vazio ou só espaços vira null, e o @NotNull do DTO reporta o erro
+        if (valor == null || valor.isBlank()) {
+            return null;
+        }
+        return valueOf(valor.trim().toUpperCase());
+    }
 }
  
