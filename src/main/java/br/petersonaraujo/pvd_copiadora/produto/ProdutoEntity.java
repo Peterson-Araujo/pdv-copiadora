@@ -34,6 +34,16 @@ public class ProdutoEntity {
     @Column(nullable = false)
     private boolean ativo = true;
 
+    /**
+     * Indica se o produto tem quantidade física contada e limitada.
+     * <ul>
+     *   <li><b>true</b>: produto físico (mouse, teclado, carregador). A venda valida e baixa o
+     *       {@code quantidadeEstoque}, e o cancelamento devolve.</li>
+     *   <li><b>false</b>: serviço (xerox, impressão). Não há estoque; a venda ignora a quantidade
+     *       em estoque e o {@code quantidadeEstoque} fica sempre 0.</li>
+     * </ul>
+     * A regra é aplicada em {@code ProdutoService} (cadastrar, baixarEstoque e devolverEstoque).
+     */
     @Column(name = "controla_estoque", nullable = false)
     private boolean controlaEstoque;
 
