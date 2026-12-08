@@ -5,7 +5,7 @@
 -- ---------------------------------------------------------------------
 -- Produto (catálogo: produtos físicos e serviços)
 -- ---------------------------------------------------------------------
-CREATE TABLE produto (
+CREATE TABLE tb_produto (
                          id                 BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
                          nome               VARCHAR(120)  NOT NULL,
                          categoria          VARCHAR(60),
@@ -22,7 +22,7 @@ CREATE TABLE produto (
 -- Venda (cabeçalho da venda)
 -- data_hora em TIMESTAMPTZ: guarda o instante exato (o fuso entra só no relatório)
 -- ---------------------------------------------------------------------
-CREATE TABLE venda (
+CREATE TABLE tb_venda (
                        id              BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
                        data_hora       TIMESTAMPTZ   NOT NULL,
                        forma_pagamento VARCHAR(20)   NOT NULL,
@@ -40,7 +40,7 @@ CREATE TABLE venda (
 -- ---------------------------------------------------------------------
 -- Item da venda (linhas da venda, com o preço congelado no momento da venda)
 -- ---------------------------------------------------------------------
-CREATE TABLE item_venda (
+CREATE TABLE tb_item_venda (
                             id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
                             venda_id       BIGINT        NOT NULL,
                             produto_id     BIGINT        NOT NULL,
@@ -48,7 +48,7 @@ CREATE TABLE item_venda (
                             preco_unitario NUMERIC(12,2) NOT NULL,
                             subtotal       NUMERIC(12,2) NOT NULL,
 
-                            CONSTRAINT fk_item_venda_venda   FOREIGN KEY (venda_id)   REFERENCES venda (id),
+                            CONSTRAINT fk_item_venda_venda   FOREIGN KEY (venda_id)   REFERENCES tb_venda (id),
                             CONSTRAINT fk_item_venda_produto FOREIGN KEY (produto_id) REFERENCES produto (id),
                             CONSTRAINT ck_item_venda_quantidade     CHECK (quantidade > 0),
                             CONSTRAINT ck_item_venda_preco_unitario CHECK (preco_unitario >= 0),
