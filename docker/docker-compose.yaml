@@ -4,15 +4,15 @@ services:
     container_name: pdv-copiadora-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-pdv_copiadora}
-      POSTGRES_USER: ${POSTGRES_USER:-pdv}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pdv123}
+      POSTGRES_DB: pdv_copiadora
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: user
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pdv} -d ${POSTGRES_DB:-pdv_copiadora}"]
+      test: ["CMD-SHELL", "pg_isready -U user -d pdv_copiadora"]
       interval: 10s
       timeout: 5s
       retries: 5

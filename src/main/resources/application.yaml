@@ -4,9 +4,9 @@ spring:
 
   datasource:
     # Os valores padrão batem com o docker-compose.yml, então funciona sem configurar nada
-    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:pdv_copiadora}
-    username: ${POSTGRES_USER:pdv}
-    password: ${POSTGRES_PASSWORD:pdv123}
+    url: jdbc:postgresql://localhost:5432/pdv_copiadora
+    username: user
+    password: user
 
   jpa:
     hibernate:

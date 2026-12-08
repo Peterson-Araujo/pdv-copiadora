@@ -1,5 +1,6 @@
 package br.petersonaraujo.pvd_copiadora.venda;
 
+import br.petersonaraujo.pvd_copiadora.venda.enums.FormaPagamento;
 import br.petersonaraujo.pvd_copiadora.venda.enums.StatusVenda;
 import jakarta.persistence.*;
 import lombok.*;
