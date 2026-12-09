@@ -34,7 +34,7 @@ public class ProdutoService {
     public List<ProdutoEntity> listar(String nome, String categoria, boolean somenteAtivos) {
         // Normaliza os filtros: ausente vira "qualquer valor" (sem usar null na query)
         String padraoNome = "%" + (nome == null ? "" : nome.trim().toLowerCase()) + "%";
-        String categoriaNormalizada = categoria == null ? "" : categoria.trim().toLowerCase();
+        String categoriaNormalizada = categoria == null ? "" : categoria.trim().toUpperCase();
         return produtoRepository.buscar(padraoNome, categoriaNormalizada, somenteAtivos);
     }
 
