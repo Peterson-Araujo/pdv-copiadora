@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: pdv-copiadora-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pdv_copiadora
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: user
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d pdv_copiadora"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Interface web para consultar o banco. Opcional: só sobe com --profile tools
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: pdv-copiadora-pgadmin
+    restart: unless-stopped
+    profiles: ["tools"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@admin.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+
+volumes:
+  pgdata:
+  pgadmin-data:

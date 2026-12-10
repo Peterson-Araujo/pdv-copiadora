@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: pdv-copiadora
+
+  datasource:
+    # Os valores padrão batem com o docker-compose.yml, então funciona sem configurar nada
+    url: jdbc:postgresql://localhost:5432/pdv_copiadora
+    username: user
+    password: user
+
+  jpa:
+    hibernate:
+      # O schema é criado pelo Flyway; o Hibernate só confere se bate com as entidades
+      ddl-auto: validate
+    properties:
+      hibernate:
+        # Instant sempre em UTC; o fuso America/Bahia entra só no relatório
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
