@@ -42,4 +42,7 @@ public class VendaEntity {
     @Builder.Default
     @OneToMany(mappedBy = "venda", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemVendaEntity> itens = new ArrayList<>();
+
+    @Column(name = "cancelada_em")
+    private Instant canceladaEm;
 }
