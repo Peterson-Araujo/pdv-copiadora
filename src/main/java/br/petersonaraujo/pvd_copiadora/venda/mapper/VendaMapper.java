@@ -17,6 +17,7 @@ public interface VendaMapper {
     @Mapping(target = "dataHora", ignore = true)
     @Mapping(target = "valorTotal", ignore = true)
     @Mapping(target = "status", ignore = true)
+    @Mapping(target = "canceladaEm", ignore = true)
     VendaEntity toEntity(VendaRequest request);
 
     // O produto sai só com o id preenchido; o VendaService troca pelo produto real do banco
