@@ -8,7 +8,8 @@ import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 public record VendaRequest(
-        @NotNull FormaPagamento formaPagamento,
+        @NotNull(message = "O campo formaPagamento é inválido ou não pode ser vazio. Valores aceitos: DINHEIRO, PIX, CARTAO_DEBITO, CARTAO_CREDITO")
+        FormaPagamento formaPagamento,
         @NotEmpty @Valid List<ItemVendaRequest> itens
 ) {
 }
