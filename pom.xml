@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>br.petersonaraujo</groupId>
-	<artifactId>pvd-copiadora</artifactId>
+	<artifactId>pdv-copiadora</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>pvd-copiadora</name>
 	<description>API REST de PDV para copiadora</description>
